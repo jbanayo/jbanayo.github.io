@@ -1,31 +1,106 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import {
   bycOverview,
   bycProducts,
   bycPractices,
+  startupSoftwareProjects,
   openSourceProjects,
+  gameProjects,
   site,
 } from '../data/site';
+
+const inventions = (await getCollection('inventions')).sort(
+  (a, b) => a.data.order - b.data.order
+);
 ---
 
 <BaseLayout
-  title="Products & Projects"
-  description="Product management and AI-assisted software builds across BYC Ventures' product suite, plus open-source repositories."
+  title="Projects"
+  description="Hardware inventions & patents, AI-native software & product builds, and Unity indie game development (itch.io)."
 >
-  <span class="eyebrow">Product Management · AI-Assisted Engineering · Open Source</span>
-  <h1>Products &amp; Projects</h1>
+  <span class="kicker">PORTFOLIO · プロジェクト一覧</span>
+  <h1>Projects</h1>
   <p class="lead">
-    From shipping production AI and partner platforms with AI coding agents at BYC Ventures to
-    building open-source tools and experiments on GitHub.
+    Everything I have built across patented rehabilitation hardware, AI-native software &amp;
+    product engineering, open-source tools, and indie game development.
   </p>
 
-  <section id="byc-ventures" class="section" style="margin-top:2.25rem;">
-    <div class="section-head">
-      <h2>{bycOverview.company} — Contributions by Product</h2>
-      <span class="pill pill-muted">{bycOverview.period}</span>
+  <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+    <button type="button" class="filter-btn is-active" data-filter="all">All</button>
+    <button type="button" class="filter-btn" data-filter="hardware">Hardware &amp; Patents</button>
+    <button type="button" class="filter-btn" data-filter="software">Software &amp; AI</button>
+    <button type="button" class="filter-btn" data-filter="games">Games (itch.io)</button>
+  </div>
+
+  <!-- 01 / HARDWARE & PATENTS -->
+  <section id="hardware" class="project-group" data-group="hardware">
+    <div class="section-header">
+      <span class="kicker">01 / HARDWARE &amp; PATENTS · ハードウェア・特許</span>
+      <div class="section-header-top">
+        <h2>Assistive Devices &amp; Patented Hardware</h2>
+        <span class="pill pill-tint">Rehabilitation Robotics</span>
+      </div>
+      <div class="section-rule"></div>
     </div>
-    <p class="lead" style="font-size:1.02rem;">{bycOverview.summary}</p>
+
+    <div class="stack">
+      {
+        inventions.map((item) => (
+          <article class="card-white">
+            <div class="meta-row">
+              <span class="pill pill-navy">{item.data.patentNumber}</span>
+              <span class="pill">{item.data.status}</span>
+              {item.data.grantDate && <span>Granted {item.data.grantDate}</span>}
+            </div>
+            <h3 style="font-size:1.25rem;color:var(--navy-primary);">
+              <a href={`/inventions/${item.id}`} style="color:inherit;">
+                {item.data.title}
+              </a>
+            </h3>
+            <p style="color:var(--text-primary);">{item.data.summary}</p>
+            {(item.data.heroImage || item.data.secondaryImage) && (
+              <div class="product-gallery">
+                {item.data.heroImage && (
+                  <div class="product-shot">
+                    <img src={item.data.heroImage} alt={`${item.data.title} front view`} loading="lazy" />
+                  </div>
+                )}
+                {item.data.secondaryImage && (
+                  <div class="product-shot">
+                    <img
+                      src={item.data.secondaryImage}
+                      alt={`${item.data.title} mechanical view`}
+                      loading="lazy"
+                    />
+                  </div>
+                )}
+              </div>
+            )}
+            <div class="btn-row" style="margin-top:0.75rem;">
+              <a class="btn btn-primary" href={`/inventions/${item.id}`}>
+                Read full patent record &amp; case study →
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- 02 / SOFTWARE & AI -->
+  <section id="software" class="section project-group" data-group="software">
+    <div class="section-header">
+      <span class="kicker">02 / SOFTWARE, AI &amp; PRODUCT · ソフトウェア・AI開発</span>
+      <div class="section-header-top">
+        <h2>{bycOverview.company} — Contributions by Product</h2>
+        <span class="pill pill-tint">{bycOverview.period}</span>
+      </div>
+      <div class="section-rule"></div>
+    </div>
+
+    <p class="lead" style="font-size:0.98rem;">{bycOverview.summary}</p>
 
     <div class="stats-grid">
       {
@@ -41,7 +116,7 @@ import {
     <div class="stack">
       {
         bycProducts.map((product) => (
-          <article class="card">
+          <article class="card-white">
             <div class="list-item-head" style="margin-bottom:0.45rem;">
               <div class="product-title-wrap">
                 {product.logo && (
@@ -52,16 +127,16 @@ import {
                     loading="lazy"
                   />
                 )}
-                <h3 style="font-size:1.22rem;margin:0;">
+                <h3 style="font-size:1.18rem;color:var(--navy-primary);margin:0;">
                   {product.name}{' '}
-                  <span style="font-weight:400;color:var(--text-muted);font-size:0.98rem;">
+                  <span style="font-weight:400;color:var(--text-secondary);font-size:0.95rem;">
                     — {product.subtitle}
                   </span>
                 </h3>
               </div>
-              <span class="pill">{product.role}</span>
+              <span class="pill pill-tint">{product.role}</span>
             </div>
-            <p style="margin-bottom:0.5rem;color:var(--text);">{product.summary}</p>
+            <p style="margin-bottom:0.5rem;color:var(--text-primary);">{product.summary}</p>
             {product.images.length > 0 && (
               <div class="product-gallery">
                 {product.images.map((img) => (
@@ -78,7 +153,7 @@ import {
             </ul>
             <div class="meta-row" style="margin:0;">
               {product.tags.map((tag) => (
-                <span class="pill pill-muted">{tag}</span>
+                <span class="pill">{tag}</span>
               ))}
             </div>
           </article>
@@ -87,76 +162,185 @@ import {
     </div>
 
     <div style="margin-top:2rem;">
-      <h3 style="font-family:var(--font-serif);font-size:1.3rem;margin-bottom:1rem;">
+      <span class="kicker">SYSTEMS &amp; PRACTICES</span>
+      <h3 style="font-size:1.15rem;color:var(--navy-primary);margin-bottom:0.9rem;">
         Product Systems &amp; AI Workflows Built
       </h3>
       <div class="grid-3">
         {
           bycPractices.map((practice) => (
             <div class="card">
-              <h3 style="font-size:1rem;">{practice.name}</h3>
-              <p style="margin:0;font-size:0.9rem;">{practice.detail}</p>
+              <h3 style="font-size:0.98rem;color:var(--navy-primary);">{practice.name}</h3>
+              <p style="margin:0;font-size:0.88rem;">{practice.detail}</p>
             </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <div style="margin-top:2.25rem;">
+      <span class="kicker">EARLY-STAGE STARTUPS (2024)</span>
+      <h3 style="font-size:1.15rem;color:var(--navy-primary);margin-bottom:0.9rem;">
+        Full-Stack Startup Engineering — Europe
+      </h3>
+      <div class="grid-2">
+        {
+          startupSoftwareProjects.map((st) => (
+            <article class="card">
+              <div class="meta-row">
+                <span class="pill pill-tint">{st.role}</span>
+                <span>{st.year}</span>
+              </div>
+              <h3 style="color:var(--navy-primary);">{st.name}</h3>
+              <p style="font-size:0.92rem;">{st.description}</p>
+              <div class="meta-row" style="margin:0;">
+                {st.tags.map((tag) => (
+                  <span class="pill">{tag}</span>
+                ))}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <div style="margin-top:2.25rem;">
+      <div class="list-item-head" style="margin-bottom:0.9rem;">
+        <div>
+          <span class="kicker" style="margin-bottom:0.2rem;">OPEN SOURCE &amp; EXPERIMENTS</span>
+          <h3 style="font-size:1.15rem;color:var(--navy-primary);margin:0;">
+            GitHub Repositories &amp; International Builds
+          </h3>
+        </div>
+        <a class="section-link" href={site.links.github} target="_blank" rel="noreferrer">
+          github.com/jbanayo ↗
+        </a>
+      </div>
+      <div class="grid-2">
+        {
+          openSourceProjects.map((project) => (
+            <article class="card">
+              <div class="meta-row">
+                <span class="pill pill-tint">{project.category}</span>
+                <span>{project.status}</span>
+              </div>
+              <h3 style="color:var(--navy-primary);">
+                <a href={project.repo} target="_blank" rel="noreferrer" style="color:inherit;">
+                  {project.name}
+                </a>
+              </h3>
+              <p style="font-size:0.92rem;">{project.description}</p>
+              <div class="meta-row" style="margin-bottom:0.65rem;">
+                {project.tags.map((tag) => (
+                  <span class="pill">{tag}</span>
+                ))}
+              </div>
+              <a
+                href={project.repo}
+                target="_blank"
+                rel="noreferrer"
+                style="font-size:0.88rem;font-weight:600;"
+              >
+                View repository ↗
+              </a>
+            </article>
           ))
         }
       </div>
     </div>
   </section>
 
-  <section id="open-source" class="section">
-    <div class="section-head">
-      <h2>Open Source &amp; Independent Builds</h2>
-      <a class="section-link" href={site.links.github} target="_blank" rel="noreferrer">
-        github.com/jbanayo ↗
-      </a>
+  <!-- 03 / GAMES (ITCH.IO) -->
+  <section id="games" class="section project-group" data-group="games">
+    <div class="section-header">
+      <span class="kicker">03 / GAMES (ITCH.IO) · インディーゲーム開発</span>
+      <div class="section-header-top">
+        <h2>Indie Game Development</h2>
+        <span class="pill pill-tint">Unity 6 · itch.io</span>
+      </div>
+      <div class="section-rule"></div>
     </div>
-    <div class="grid-2">
+
+    <div class="stack">
       {
-        openSourceProjects.map((project) => (
-          <article class="card">
+        gameProjects.map((game) => (
+          <article class="card-white">
             <div class="meta-row">
-              <span class="pill">{project.category}</span>
-              <span class="pill pill-muted">{project.status}</span>
+              <span class="pill pill-navy">{game.platform}</span>
+              <span class="pill pill-tint">{game.status}</span>
             </div>
-            <h3>
-              <a href={project.repo} target="_blank" rel="noreferrer" style="color:inherit;">
-                {project.name}
-              </a>
+            <h3 style="font-size:1.25rem;color:var(--navy-primary);margin-bottom:0.2rem;">
+              {game.name}
             </h3>
-            <p>{project.description}</p>
-            <div class="meta-row" style="margin-top:0.5rem;">
-              {project.tags.map((tag) => (
-                <span class="pill pill-muted">{tag}</span>
+            <div class="ja-sub" style="font-size:0.88rem;margin-bottom:0.85rem;">
+              {game.nameJa}
+            </div>
+            <p style="color:var(--text-primary);">{game.summary}</p>
+            {game.images.length > 0 && (
+              <div class="product-gallery">
+                {game.images.map((img) => (
+                  <div class="product-shot">
+                    <img src={img.src} alt={img.alt} loading="lazy" />
+                  </div>
+                ))}
+              </div>
+            )}
+            <ul class="bullet-list">
+              {game.bullets.map((bullet) => (
+                <li>{bullet}</li>
+              ))}
+            </ul>
+            <div class="meta-row" style="margin-bottom:1rem;">
+              {game.tags.map((tag) => (
+                <span class="pill">{tag}</span>
               ))}
             </div>
-            <a
-              href={project.repo}
-              target="_blank"
-              rel="noreferrer"
-              style="font-size:0.9rem;font-weight:500;"
-            >
-              View repository ↗
-            </a>
+            <div class="btn-row" style="margin-top:0;">
+              {game.itchUrl ? (
+                <a class="btn btn-primary" href={game.itchUrl} target="_blank" rel="noreferrer">
+                  Play / Follow on itch.io ↗
+                </a>
+              ) : (
+                <a class="btn btn-primary" href="/#share-info">
+                  Join playtest / get notified for itch.io launch →
+                </a>
+              )}
+            </div>
           </article>
         ))
       }
     </div>
   </section>
 
-  <section class="section">
-    <div class="card">
-      <span class="eyebrow">Build Together</span>
-      <h2>Looking to collaborate on products, AI workflows, or open-source tools?</h2>
-      <p>
-        I actively use GitHub to document experiments, share code, and collaborate with engineers,
-        product builders, and researchers around the world.
-      </p>
-      <div class="btn-row" style="margin-top:1rem;">
-        <a class="btn btn-primary" href={site.links.github} target="_blank" rel="noreferrer">
-          Follow @jbanayo on GitHub ↗
-        </a>
-        <a class="btn" href="/collaborate">Get in touch →</a>
-      </div>
-    </div>
-  </section>
+  <script is:inline>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const groups = document.querySelectorAll('.project-group');
+
+    const applyFilter = (category) => {
+      buttons.forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.filter === category);
+      });
+      groups.forEach((group) => {
+        const match = category === 'all' || group.dataset.group === category;
+        group.classList.toggle('is-hidden', !match);
+      });
+    };
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter || 'all';
+        applyFilter(filter);
+        if (filter === 'all') {
+          history.replaceState(null, '', '/projects');
+        } else {
+          history.replaceState(null, '', `/projects#${filter}`);
+        }
+      });
+    });
+
+    const initialHash = window.location.hash.replace('#', '');
+    if (['hardware', 'software', 'games'].includes(initialHash)) {
+      applyFilter(initialHash);
+    }
+  </script>
 </BaseLayout>

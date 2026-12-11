@@ -1,45 +1,109 @@
 export const site = {
   name: 'Julius Noel Banayo',
+  nameJa: 'バナヨ ジュリアス ノエル',
   shortName: 'Julius Banayo',
-  tagline: 'Rehabilitation Science Researcher, Biomedical Engineer & Product Builder',
+  tagline: 'Rehabilitation Science Researcher, Biomedical Engineer & AI-Native Product Builder',
   description:
-    'Designing assistive devices, researching fundamental rehabilitation science, shipping AI/software products, and building open-source tools that help people.',
+    'Designing assistive hardware, researching fundamental rehabilitation sciences, building AI-native software products, and creating indie games.',
   url: 'https://jbanayo.github.io',
   location: 'Japan / Philippines',
-  affiliation: 'PhD Candidate in Fundamental Rehabilitation Sciences, Gunma University',
+  affiliation: 'Gunma University (Lee Lab) × Maebashi Institute of Technology (Odagaki Lab)',
   links: {
     github: 'https://github.com/jbanayo',
     linkedin: 'https://www.linkedin.com/in/julius-noel/',
     email: 'juliusnoel.banayo@gmail.com',
     scholar: '',
     orcid: 'https://orcid.org/0009-0003-8633-7340',
+    itch: 'https://itch.io', // TODO: update with your exact itch.io profile/game URL once public
   },
   nav: [
-    { label: 'Inventions', href: '/inventions' },
-    { label: 'Research', href: '/research' },
+    { label: 'About', href: '/' },
     { label: 'Projects', href: '/projects' },
-    { label: 'Collaborate', href: '/collaborate' },
+    { label: 'Research', href: '/research' },
   ],
 };
+
+export const interests = [
+  {
+    kicker: '01 / RESEARCH & HEALTH',
+    title: 'Rehabilitation Science & Assistive Hardware',
+    detail:
+      'Connecting human function evaluation (ICF), robotics, and clinical empathy to design practical devices that support patients and therapists.',
+  },
+  {
+    kicker: '02 / SOFTWARE & AI',
+    title: 'AI-Native Product Building & Agent Orchestration',
+    detail:
+      'Shipping production web apps with AI coding agents, LLM evaluation loops, agentic QA practices, and clear product scoping.',
+  },
+  {
+    kicker: '03 / OPEN SOURCE',
+    title: 'Cross-Disciplinary Collaboration',
+    detail:
+      'Working across engineers, clinicians, researchers, and founders—translating messy real-world workflows into working systems.',
+  },
+  {
+    kicker: '04 / CREATIVE TECH',
+    title: 'Indie Game Development (Unity / itch.io)',
+    detail:
+      'Designing tactile, cozy 3D experiences inspired by real robotics labs—combining physics interaction, autonomous AI behavior, and humor.',
+  },
+];
+
+export const outreachTopics = [
+  {
+    id: 'research',
+    label: 'Rehabilitation Research / PhD',
+    prompt:
+      'Tell me a bit about your lab, clinical focus, or research idea—I will follow up directly.',
+  },
+  {
+    id: 'hardware',
+    label: 'Assistive Hardware / Patents',
+    prompt:
+      'Share what device, robotics challenge, or prototype collaboration you have in mind.',
+  },
+  {
+    id: 'software',
+    label: 'Software, AI Agents & Product',
+    prompt:
+      'Let me know what product, AI workflow, or engineering role you want to discuss.',
+  },
+  {
+    id: 'game',
+    label: 'Indie Game / Playtesting (itch.io)',
+    prompt:
+      'Interested in playtesting 1st Month Intern, game dev feedback, or creative collaboration? Drop your contact below.',
+  },
+  {
+    id: 'hello',
+    label: 'Just Saying Hi / Networking',
+    prompt:
+      'Leave your contact and a quick line about what you are working on—always glad to connect.',
+  },
+];
 
 export const education = [
   {
     period: '2026 – Present',
     degree: 'PhD in Fundamental Rehabilitation Sciences',
     institution: 'Gunma University, Japan',
-    focus: 'Rehabilitation sciences, mobility, human function evaluation (ICF framework), and translational assistive technologies.',
+    focus:
+      'Rehabilitation sciences, mobility, human function evaluation (ICF framework), and translational assistive technologies.',
   },
   {
     period: '2024 – 2025',
     degree: 'MSc in Project Management',
-    institution: 'La Salle Barcelona (URL), Spain',
-    focus: 'Bridging engineering execution with market viability, stakeholder communication, economics, and structured delivery.',
+    institution: 'La Salle Campus Barcelona (URL), Spain',
+    focus:
+      'Bridging engineering execution with market viability, stakeholder communication, economics, and structured delivery.',
   },
   {
-    period: 'BSc',
+    period: '2013 – 2018',
     degree: 'BS in Electronics Engineering',
     institution: 'De La Salle University – Dasmariñas, Philippines',
-    focus: 'Hardware systems, embedded electronics, control systems, and biomedical instrumentation.',
+    focus:
+      'Hardware systems, embedded electronics, control systems, and biomedical instrumentation.',
   },
 ];
 
@@ -176,6 +240,25 @@ export const bycPractices = [
   },
 ];
 
+export const startupSoftwareProjects = [
+  {
+    name: 'Robomap (Barcelona)',
+    year: '2024',
+    role: 'Full-Stack Engineer',
+    description:
+      'Built an end-to-end data ingestion and full-stack application that reads industrial PLC logs, collates records locally, and syncs structured telemetry to the cloud—deployed to initial paying customers.',
+    tags: ['Full-Stack', 'PLC Telemetry', 'Cloud Sync'],
+  },
+  {
+    name: 'BigMail (Paris)',
+    year: '2024',
+    role: 'Full-Stack Engineer',
+    description:
+      'Contributed full-stack web features and third-party API integrations in a fast-moving early-stage startup environment alongside international product teams.',
+    tags: ['Full-Stack', 'APIs', 'Early-Stage Startup'],
+  },
+];
+
 export const openSourceProjects = [
   {
     name: 'practice-japanese',
@@ -184,7 +267,7 @@ export const openSourceProjects = [
     status: 'Public',
     description:
       'Interactive practice tool built to support daily Japanese language study while living and researching in Japan.',
-    tags: ['Language', 'Web', 'Open Source'],
+    tags: ['Language', 'Python', 'Open Source'],
   },
   {
     name: 'investment-dashboard',
@@ -193,7 +276,7 @@ export const openSourceProjects = [
     status: 'Public',
     description:
       'Personal analytics dashboard for tracking portfolio allocations, macro metrics, and long-term financial decisions.',
-    tags: ['Data Viz', 'Finance', 'Open Source'],
+    tags: ['Data Viz', 'Python', 'Open Source'],
   },
   {
     name: 'AI-companion',
@@ -202,7 +285,7 @@ export const openSourceProjects = [
     status: 'Public',
     description:
       'Exploratory project testing practical human-centered AI workflows and everyday productivity assistants.',
-    tags: ['AI', 'Product', 'Open Source'],
+    tags: ['AI', 'Swift', 'Open Source'],
   },
   {
     name: 'ENGAGE EU — AI & Upskilling Collaboration',
@@ -215,27 +298,60 @@ export const openSourceProjects = [
   },
 ];
 
+export const gameProjects = [
+  {
+    name: "It's My 1st Month as an Intern, So I'm Told to Clean the Mess for Now...",
+    shortName: '1st Month Intern (Pick Me Up)',
+    nameJa: '『インターン1ヶ月目なので、とりあえずこの散らかりを片付けろと言われました…』',
+    platform: 'itch.io · Unity 3D',
+    status: 'In Active Development (Beta)',
+    itchUrl: '', // TODO: paste your exact itch.io game URL when live
+    images: [
+      {
+        src: '/images/games/title-background-v1.png',
+        alt: 'Supervisor Cat sitting on scattered robotics parts in the sunlit lab',
+      },
+      {
+        src: '/images/games/gameplay-pile-v2.png',
+        alt: 'Cluttered mechatronics and robotics lab floor pile with tools, gears, and microcontrollers',
+      },
+    ],
+    summary:
+      'A cozy, tactile first-person 3D organizing game set inside a cluttered 16m × 16m Mechatronics & Robotics Lab—where you sort 300 real-world tools, microcontrollers, and actuators into bins while outsmarting your supervisor’s mischievous cat.',
+    bullets: [
+      '300 interactive physics items across 17 robotics & electronics types (pliers, wrenches, microcontrollers, servos, stepper motors, linear actuators, calipers) with 3D ghost placement previews and a rolling 2-drawer utility cart.',
+      'Autonomous 28-bone Supervisor Cat AI with a 20-second physical mischief wind-up (stalking, gaze lock, progressive test-taps), cat-cafe companionship system (♥ 0–5), mid-air treat catching, and counterplay via treats or CO₂ fire extinguishers.',
+      'Built in Unity 6 with day/night lab lighting, movable potted plants, coffee focus boosts, and narrative inbox quests like tracking down a senior researcher’s missing conference USB drive.',
+    ],
+    tags: ['Unity 6', 'Indie Game', 'itch.io', '3D Physics', 'Cat AI'],
+  },
+];
+
 export const researchItems = [
   {
     year: '2026 – Present',
     type: 'Doctoral Research',
     title: 'Fundamental Rehabilitation Sciences (Gunma University)',
-    venue: 'Department of Rehabilitation Sciences, Gunma University',
+    venue: 'Gunma University (Lee Lab) × Maebashi Institute of Technology (Odagaki Lab)',
     summary:
       'Investigating mechanisms of function, mobility, and recovery grounded in the WHO International Classification of Functioning, Disability and Health (ICF), connecting engineering methods with clinical rehabilitation.',
     links: [],
   },
   {
-    year: '2020 – 2026',
+    year: '2018 – 2024',
     type: 'Translational R&D & Clinical Trial Record',
     title: 'TAYÔ / LLMo: Lower Limb Mobilization Assistive Powered Table',
-    venue: 'DLSU Evelyn D. Ang Institute of Biomedical Engineering and Health Technologies (EDA-IBEHT) & DLSMHSI, supported by DOST–PCHRD',
+    venue:
+      'DLSU Evelyn D. Ang Institute of Biomedical Engineering and Health Technologies (EDA-IBEHT) & DLSMHSI, supported by DOST–PCHRD',
     summary:
       'Multidisciplinary rehabilitation robotics research spanning concept development, prototyping, safety testing, clinical research activity, value engineering, and intellectual property protection.',
     links: [
       { label: 'ISRCTN Trial Record', href: 'https://www.isrctn.com/pdf/ISRCTN12604075' },
       { label: 'EDA-IBEHT Project Page', href: 'https://www.eda-ibeht.com/projects/tayo/' },
-      { label: 'IPOPHL Patent Gazette', href: 'https://onlineservices.ipophil.gov.ph/patgazette/IPASJournal/V29N52_INV_2nd.pdf' },
+      {
+        label: 'IPOPHL Patent Gazette',
+        href: 'https://onlineservices.ipophil.gov.ph/patgazette/IPASJournal/V29N52_INV_2nd.pdf',
+      },
     ],
   },
 ];

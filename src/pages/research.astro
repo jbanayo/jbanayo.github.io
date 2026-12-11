@@ -7,35 +7,43 @@ import { researchItems, education, site } from '../data/site';
   title="Research & Papers"
   description="Scientific publications, doctoral research in Fundamental Rehabilitation Sciences, and translational biomedical engineering."
 >
-  <span class="eyebrow">Academic &amp; Scientific Work</span>
+  <span class="kicker">ACADEMIC &amp; SCIENTIFIC WORK · 研究活動</span>
   <h1>Research &amp; Papers</h1>
+  <div class="ja-sub">{site.affiliation}</div>
   <p class="lead">
     My doctoral work at Gunma University explores Fundamental Rehabilitation Sciences—connecting
     human function evaluation (ICF), kinematic/physiological understanding, and practical assistive
     technologies.
   </p>
   <div class="btn-row" style="margin-top:1.15rem;">
-    <a class="btn" href={site.links.orcid} target="_blank" rel="noreferrer">
+    <a class="btn btn-primary" href={site.links.orcid} target="_blank" rel="noreferrer">
       ORCID (0009-0003-8633-7340) ↗
     </a>
-    <a class="btn" href="/collaborate">Research Collaborations →</a>
+    <a class="btn" href="/#share-info">Research Collaborations →</a>
+    <a class="btn" href="/projects#hardware">Hardware &amp; Patents →</a>
   </div>
 
-  <section class="section" style="margin-top:2rem;">
-    <div class="section-head">
-      <h2>Research Tracks &amp; Public Records</h2>
+  <section class="section">
+    <div class="section-header">
+      <span class="kicker">01 / RESEARCH TRACKS</span>
+      <div class="section-header-top">
+        <h2>Active Research &amp; Public Records</h2>
+      </div>
+      <div class="section-rule"></div>
     </div>
     <div class="stack">
       {
         researchItems.map((item) => (
-          <article class="card">
+          <article class="card-white">
             <div class="meta-row">
-              <span class="pill">{item.type}</span>
+              <span class="pill pill-tint">{item.type}</span>
               <span>{item.year}</span>
             </div>
-            <h3 style="font-size:1.2rem;">{item.title}</h3>
-            <p style="font-size:0.92rem;color:var(--text);margin-bottom:0.6rem;">{item.venue}</p>
-            <p>{item.summary}</p>
+            <h3 style="font-size:1.18rem;color:var(--navy-primary);">{item.title}</h3>
+            <p style="font-size:0.9rem;color:var(--text-primary);margin-bottom:0.55rem;">
+              {item.venue}
+            </p>
+            <p style="margin-bottom:0.5rem;">{item.summary}</p>
             {item.links.length > 0 && (
               <div class="btn-row" style="margin-top:0.75rem;">
                 {item.links.map((link) => (
@@ -52,22 +60,38 @@ import { researchItems, education, site } from '../data/site';
   </section>
 
   <section class="section">
-    <div class="section-head">
-      <h2>Academic Training</h2>
+    <div class="section-header">
+      <span class="kicker">02 / ACADEMIC TRAINING</span>
+      <div class="section-header-top">
+        <h2>Education</h2>
+      </div>
+      <div class="section-rule"></div>
     </div>
-    <div class="stack">
-      {
-        education.map((ed) => (
-          <div class="list-item">
-            <div class="list-item-head">
-              <h3 style="margin:0;">{ed.degree}</h3>
-              <span class="pill pill-muted">{ed.period}</span>
-            </div>
-            <div style="font-size:0.92rem;font-weight:500;color:var(--text);">{ed.institution}</div>
-            <p style="margin:0.2rem 0 0;">{ed.focus}</p>
-          </div>
-        ))
-      }
-    </div>
+    <table class="minimal-table">
+      <thead>
+        <tr>
+          <th style="width:155px;">Period</th>
+          <th style="width:280px;">Program &amp; Institution</th>
+          <th>Focus</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          education.map((ed) => (
+            <tr>
+              <td class="mono" style="font-size:0.82rem;color:var(--navy-primary);font-weight:600;">
+                {ed.period}
+              </td>
+              <td>
+                <strong>{ed.degree}</strong>
+                <br />
+                <span style="font-size:0.84rem;">{ed.institution}</span>
+              </td>
+              <td>{ed.focus}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
   </section>
 </BaseLayout>
