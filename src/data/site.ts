@@ -306,13 +306,14 @@ export const gameProjects = [
     platform: 'itch.io · Unity 3D',
     status: 'In Active Development (Beta)',
     itchUrl: '', // TODO: paste your exact itch.io game URL when live
+    logo: '/images/games/game-icon-en.png',
     images: [
       {
         src: '/images/games/01-hero-messy-lab-day.png',
         alt: 'In-game screenshot of the 3D mechatronics and robotics lab with scattered parts and utility cart',
       },
       {
-        src: '/images/games/02-tactile-sorting-ghost.png',
+        src: '/images/games/02-tactile-sorting-ghost-en.png',
         alt: 'First-person gameplay holding pliers with green 3D placement preview ghost in the Pliers tray',
       },
       {

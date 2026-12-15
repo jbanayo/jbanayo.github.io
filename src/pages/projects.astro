@@ -269,11 +269,23 @@ const inventions = (await getCollection('inventions')).sort(
               <span class="pill pill-navy">{game.platform}</span>
               <span class="pill pill-tint">{game.status}</span>
             </div>
-            <h3 style="font-size:1.25rem;color:var(--navy-primary);margin-bottom:0.2rem;">
-              {game.name}
-            </h3>
-            <div class="ja-sub" style="font-size:0.88rem;margin-bottom:0.85rem;">
-              {game.nameJa}
+            <div class="product-title-wrap" style="align-items:flex-start;margin-bottom:0.65rem;">
+              {game.logo && (
+                <img
+                  src={game.logo}
+                  alt={`${game.shortName} official logo`}
+                  style="width:52px;height:52px;border-radius:10px;border:1px solid var(--border-subtle);flex-shrink:0;"
+                  loading="lazy"
+                />
+              )}
+              <div>
+                <h3 style="font-size:1.25rem;color:var(--navy-primary);margin-bottom:0.2rem;">
+                  {game.name}
+                </h3>
+                <div class="ja-sub" style="font-size:0.88rem;margin-bottom:0;">
+                  {game.nameJa}
+                </div>
+              </div>
             </div>
             <p style="color:var(--text-primary);">{game.summary}</p>
             {game.images.length > 0 && (
