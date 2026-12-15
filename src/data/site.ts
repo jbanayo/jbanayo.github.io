@@ -308,12 +308,20 @@ export const gameProjects = [
     itchUrl: '', // TODO: paste your exact itch.io game URL when live
     images: [
       {
-        src: '/images/games/title-background-v1.png',
-        alt: 'Supervisor Cat sitting on scattered robotics parts in the sunlit lab',
+        src: '/images/games/01-hero-messy-lab-day.png',
+        alt: 'In-game screenshot of the 3D mechatronics and robotics lab with scattered parts and utility cart',
       },
       {
-        src: '/images/games/gameplay-pile-v2.png',
-        alt: 'Cluttered mechatronics and robotics lab floor pile with tools, gears, and microcontrollers',
+        src: '/images/games/02-tactile-sorting-ghost.png',
+        alt: 'First-person gameplay holding pliers with green 3D placement preview ghost in the Pliers tray',
+      },
+      {
+        src: '/images/games/03-supervisor-cat-mischief.png',
+        alt: 'In-game screenshot of the autonomous orange Supervisor Cat in the robotics lab',
+      },
+      {
+        src: '/images/games/07-cozy-night-atmosphere.png',
+        alt: 'Nighttime lab lighting with the rolling utility cart loaded and the cat napping on the cat tower',
       },
     ],
     summary:
