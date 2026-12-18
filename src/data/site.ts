@@ -110,15 +110,15 @@ export const education = [
 export const bycOverview = {
   company: 'BYC Ventures',
   period: '2026',
-  role: 'Product Manager & AI-Assisted Builder',
+  role: 'Product Manager & AI-Native Builder',
   summary:
-    'Product manager across BYC’s suite of AI, blockchain, and partner products who also builds and ships production code with AI coding agents—taking products from idea to production with lean teams while establishing the documentation, QA, and planning systems the product team runs on.',
+    'Product Manager & AI-Native Builder across BYC’s AI, blockchain, and partner products—shipping production software with coding agents, LLM evaluation loops, and agentic QA systems.',
   highlights: [
-    { metric: '2 prod releases', label: 'BYC Halo v3.0 & v3.1 shipped (~310 commits, 39 PRs with AI agents)' },
-    { metric: '0.342 → 0.620', label: 'Lumen Beacon AI answer-quality eval score lift in under 2 weeks' },
-    { metric: '10+ prototypes', label: 'Interactive clickable & 3D prototypes used to align direction before build' },
-    { metric: '15+ products', label: 'Covered in an agent-readable product docs repo (~180 commits) & Hub' },
-    { metric: '5 products', label: 'Running under an Agentic QA practice & restructured Plane backlogs' },
+    { metric: '2 prod releases', label: 'BYC Halo shipped (~364 commits, 49 merged PRs with AI agents)' },
+    { metric: '0.342 → 0.918', label: 'Lumen Beacon AI eval score (~2.7× lift on a 79-question benchmark)' },
+    { metric: '6 products · 17 QA', label: 'Agentic QA run reports & ISO 2859-inspired human audit sampling' },
+    { metric: '~241 commits', label: 'Agent-readable product docs repo (15+ products) & redesigned Hub' },
+    { metric: '14 Labs · 7 boards', label: 'BYC Labs ideas (9 authored), automated roadmap triage & Plane reset' },
   ],
 };
 
@@ -135,9 +135,9 @@ export const bycProducts = [
     summary:
       'Partner accreditation, courses, auto-filled certificates, and co-selling portal for BYC deals.',
     bullets: [
-      'Authored the revamp brief shifting the model so deals flow from BYC to partners, with progressive dashboard activation and granular partner visibility controls.',
-      'Built both the admin and partner portals end to end with AI coding agents (~310 commits, 39 PRs across two apps): deal listings & partner interest, "view as partner" preview, visibility audit logs, onboarding guides, team roles, accreditation/certificates, notifications, and metrics.',
-      'Shipped v3.0 and v3.1 to production with code review; wrote and ran ~59 user stories across five cycles plus full BD launch collateral (release notes, admin guide, Partner Accreditation Agreement v1.0, and the first 5-lesson partner course).',
+      'Authored the revamp brief shifting the model so deals flow from BYC to partners, with progressive dashboard activation, an editable BYC product catalog, and granular partner visibility controls.',
+      'Built both the admin and partner portals end to end with AI coding agents (~364 commits, 49 merged PRs across two apps): deal listings & activity logs, "view as partner" preview, transactional visibility audit logs, onboarding guides, team roles, accreditation/certificates, notifications, and metrics.',
+      'Shipped v3.0 and v3.1 to production plus Cycle 4 staging release (Agentic QA batch passing 15/16 stories); wrote and ran ~59 user stories across five cycles plus full BD launch collateral (release notes, admin guide, Partner Accreditation Agreement v1.0, and the first 5-lesson partner course).',
     ],
     tags: ['Partner Portal', 'AI-Assisted Dev', 'Production Release'],
   },
@@ -153,15 +153,15 @@ export const bycProducts = [
     summary:
       'Conversational business analytics platform where companies query their own numbers and receive verified answers with charts.',
     bullets: [
-      'Authored Alpha and v1.0 PRDs, end-to-end user journeys, rebranding from Solomon to Beacon, and the Early Access → Beta → v1.0 release ladder.',
-      'Set up an architecture → test → evals → gate loop that turned evaluation findings into targeted fixes, lifting the answer-quality score from 0.342 to 0.620 in under two weeks.',
-      'Restyled the production web app onto the Lumen design system page by page with AI agents, built the 8-step guided tour and progress-saving API, prepared 10 Early Access legal/policy drafts, and framed 72 open product decisions for leadership.',
+      'Led the product from Alpha PRDs and rebranding (Solomon → Beacon) through its invite-only Early Access release, framing 72 product rulings and 10 counsel-reviewed legal/policy drafts.',
+      'Built an architecture → test → evals → gate loop on a frozen 79-question benchmark, lifting answer-quality scores ~2.7× from 0.342 → 0.620 → 0.918 before Early Access code freeze.',
+      'Merged 6 PRs into the live web app with AI coding agents (Lumen design-system restyle, 8-step guided tour + progress API, unified Settings rebuild) and planned post-release epics covering card & QR Ph payments, Extensions (mini-apps), and Workspace + Flows.',
     ],
-    tags: ['AI Analytics', 'Evals Loop', 'Design System'],
+    tags: ['AI Analytics', 'LLM Evals (~2.7×)', 'Early Access Release'],
   },
   {
     name: 'Prismo',
-    subtitle: 'Blockchain Identity (Passport, Pulse, Prismo AI)',
+    subtitle: 'Blockchain Identity (Prismo Passport & Prismo Chain)',
     role: 'Co-Owner',
     logo: '/images/byc/logo-prismo.png',
     images: [
@@ -171,9 +171,9 @@ export const bycProducts = [
     summary:
       'Public blockchain ecosystem featuring a self-owned identity account and verified surveys.',
     bullets: [
-      'Authored Passport, Pulse, and Prismo AI requirements and secured 17 key product rulings (including web-first delivery, batched record minting, and a unified version line).',
-      'Reset an inherited backlog into a focused 30-story first epic and shipped a live "walking skeleton" of the Passport on test.',
-      'Refocused the roadmap around data ownership (integrating Pulse surveys into Passport) and built ~10 interactive prototypes—including a live 3D "machine Passport" concept now scoped for development—across three planned dev cycles.',
+      'Authored Passport, Pulse, and Prismo AI requirements, secured 17 key product rulings, reset the inherited backlog into a focused 30-story epic, and shipped a live Passport "walking skeleton" on test.',
+      'Refocused the roadmap around data ownership, proposed splitting the ecosystem into Prismo Chain and Prismo Passport, and built ~10 interactive prototypes—including the 3D "machine Passport" boot prototype (v11, scoped for dev).',
+      'Planned and ran three development cycles with build-order handoffs, demo scripts, and Agentic QA batches, plus shipped a mobile hero film and Simple-mode prototype for the Prismo website.',
     ],
     tags: ['Blockchain Identity', '3D Prototyping', 'Product Strategy'],
   },
@@ -186,11 +186,11 @@ export const bycProducts = [
     summary:
       'Core developer infrastructure covering developer portal, wallet APIs, keys, gas, and platform migrations.',
     bullets: [
-      'Authored the approved communications plan for the Azure-to-AWS migration and benchmarked wallet APIs against competitors to prioritize and verify delivered features.',
-      'Planned multi-cycle roadmaps including a monitoring plan and a 71-issue risk- and impact-scored audit across the developer portal, wallets, keys, and gas.',
-      'Delivered Lumen 2.5 release notes and BD changelogs, ran cycle retrospectives, and led two structured backlog cleanups with full archive records.',
+      'Authored the approved Azure-to-AWS migration comms plan, benchmarked wallet APIs against competitors, and delivered a 71-issue risk- and impact-scored platform audit across the developer portal, wallets, keys, and gas.',
+      'Planned and ran Cycles 1–4 (and drafted Cycle 5), securing key rulings on public SDKs, phone login, and API key lifetimes, and designing a grouped AI & Blockchain split with a unified user balance (2 epics, 16 stories).',
+      'Scoped an OCR proof of concept for per-field extraction with confidence scores (13-story epic, 47 engineering handoffs reviewed), delivered Lumen 2.5 release notes/changelogs, and executed archived backlog resets.',
     ],
-    tags: ['Developer Platform', 'APIs & Wallets', 'Cloud Migration'],
+    tags: ['Developer Platform', 'APIs & Wallets', 'OCR POC'],
   },
   {
     name: 'BYC Admin Portal',
@@ -201,10 +201,10 @@ export const bycProducts = [
     summary:
       'Single internal admin surface unifying operations across BYC’s product suite.',
     bullets: [
-      'Conceived the unified portal, built an interactive multi-product switcher prototype, and secured sign-off to establish it as a standalone product.',
-      'Defined its scope boundaries alongside Halo Admin and wrote the first sprint’s 18 user stories.',
+      'Conceived the unified portal, built an interactive multi-product switcher prototype, and secured sign-off to establish it as a standalone product alongside Halo Admin.',
+      'Authored the initial 18-story sprint plus 4 follow-on epics (~25 stories) covering RBAC access levels (member, product admin, full admin), in-app & email notifications, and product metrics.',
     ],
-    tags: ['Internal Tools', 'Prototyping', 'Platform Scope'],
+    tags: ['Internal Tools', 'RBAC & Metrics', 'Platform Scope'],
   },
   {
     name: 'Time Chamber',
@@ -215,10 +215,10 @@ export const bycProducts = [
     summary:
       'Internal evaluation platform designed to make AI benchmarking self-serve across the team.',
     bullets: [
-      'Wrote the product proposal turning roughly a full day of single-person manual benchmarking into a self-serve workflow anyone on the team can trigger.',
-      'Established the project structure, naming, target schedule, and first sprint user stories.',
+      'Authored the proposal turning ~1 day of manual single-person benchmarking into a self-serve workflow anyone on the team can trigger, plus the VM run-log protocol.',
+      'Synced the 2-epic backlog (17 items) and executed Tier-0 QA verification (6,018/6,020 unit tests and 436/437 E2E tests passed, with 8 findings filed).',
     ],
-    tags: ['AI Evals', 'Developer Productivity', 'Self-Serve'],
+    tags: ['AI Evals', 'Self-Serve', 'QA Verification'],
   },
 ];
 
@@ -226,17 +226,22 @@ export const bycPractices = [
   {
     name: 'Agent-Readable Product Docs & Hub',
     detail:
-      'Founded a central product-docs repository (~180 commits across 15+ products) with dated indexes and source-of-truth precedence rules for both humans and AI agents, paired with the BYC Product Hub and a recorded refresh workflow.',
+      'Founded a central product-docs repo (~241 commits across 15+ products) with dated indexes and source-of-truth precedence rules for humans and AI agents, plus a links-first redesign of the BYC Product Hub with search, product groups, and recorded refreshes.',
   },
   {
-    name: 'Agentic QA Practice (ISO 2859-Inspired Sampling)',
+    name: 'Agentic QA & Scouter',
     detail:
-      'Founded the QA repo, runbooks, and AI test-runner agents across 5 products with strict staging-only and cost-visibility rules, plus a risk-weighted human audit-sampling pilot modelled on ISO 2859 acceptance sampling.',
+      'Founded the QA repo (64 commits, 17 merged run reports across 6 products) with AI test-runner agents that post to Plane, output uncertainty-prioritized manual test lists (High/Medium/Low), apply ISO 2859-inspired audit sampling, and shaped Scouter (dedicated server QA orchestrator).',
+  },
+  {
+    name: 'BYC Labs & Automated Roadmap Intake',
+    detail:
+      'Set up BYC Labs (14 ideas on the shelf, 9 authored—including Tapat agentic procurement prototype, Mind Palace status board, and Prismodex field device concept) and built the /product-intel triage pipeline turning Teams, meetings, and Plane intake into engineering epics across 7 projects.',
   },
   {
     name: 'Prototype → Stories → Backlog → AI-Assisted Build',
     detail:
-      'Standardized alignment on clickable prototypes before writing acceptance-criteria user stories into Plane across 5 products, enabling rapid page-by-page builds with AI coding agents, mocked APIs, accessibility scans, and reviewed PRs.',
+      'Standardized alignment on 10+ clickable/3D prototypes before writing acceptance-criteria epics into Plane (550+ stale items archived/cleared), feeding directly into page-by-page AI-agent builds with mocked APIs, accessibility scans, and reviewed PRs.',
   },
 ];
 
